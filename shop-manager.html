@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Shop Manager UI — Stock, Repair &amp; Billing Demo</title>
+  <style>
+    :root{--bg:#090f1d;--panel:#111a2e;--panel2:#0d1527;--line:#223458;--text:#f1f5f9;--muted:#94a3b8;--sky:#38bdf8;--teal:#10b981;--amber:#f59e0b;--rose:#f43f5e;}
+    *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--text)}
+    .wrap{max-width:1100px;margin:0 auto;padding:18px}
+    .top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px}
+    h1{margin:0;font-size:22px} .muted{color:var(--muted);font-size:13px}
+    .grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:18px}
+    .grid2{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}
+    @media(max-width:860px){.grid2{grid-template-columns:1fr}}
+    .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+    .kpi{font-size:24px;font-weight:800;color:var(--sky);margin-top:4px}
+    table{width:100%;border-collapse:collapse;font-size:13px}
+    th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line)}
+    th{color:var(--muted);font-size:11px;text-transform:uppercase}
+    input,select,button{padding:9px 11px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font-size:13px}
+    button{background:#2563eb;border:none;font-weight:700;cursor:pointer}
+    button.teal{background:var(--teal);color:#042f2e}
+    button.sm{padding:5px 9px;font-size:12px}
+    .badge{padding:3px 8px;border-radius:999px;font-size:11px;font-weight:700}
+    .ok{background:#064e3b;color:#34d399} .warn{background:#451a03;color:#fbbf24} .low{background:#4c0519;color:#fb7185}
+    .row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+    a.back{color:var(--sky);text-decoration:none;font-size:13px;font-weight:600}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <h1 id="shop-title">Apex Mobile &amp; Electronics — Shop Manager UI</h1>
+      <div class="muted">Live Interactive Preview: Inventory Stock • Repair Job Tracker • 1-Click WhatsApp Bill</div>
+    </div>
+    <div style="display:flex;gap:10px;align-items:center">
+      <select id="cur" onchange="render()">
+        <option value="INR">Currency: INR (₹)</option>
+        <option value="AED">Currency: AED</option>
+        <option value="USD">Currency: USD ($)</option>
+        <option value="GBP">Currency: GBP (£)</option>
+      </select>
+      <a class="back" id="back-link" href="index.html?niche=electronics">← Customer Website</a>
+    </div>
+  </div>
+
+  <div class="grid4" id="kpis"></div>
+
+  <div class="grid2">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <strong>Stock &amp; Product Inventory</strong>
+        <span class="muted" id="stock-note"></span>
+      </div>
+      <div class="row">
+        <input id="p-name" placeholder="Item (e.g. iPhone 15 128GB)" style="flex:2;min-width:140px" />
+        <input id="p-qty" type="number" placeholder="Qty" min="0" style="width:70px" />
+        <input id="p-price" type="number" placeholder="Price" min="1" style="width:95px" />
+        <button onclick="addProduct()">+ Add</button>
+      </div>
+      <div style="overflow:auto">
+        <table>
+          <thead><tr><th>Product</th><th>Qty</th><th>Unit Price</th><th>Status</th><th>Action</th></tr></thead>
+          <tbody id="inv-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <strong style="display:block;margin-bottom:10px">Repair / Customer Job Tracker</strong>
+      <div class="row">
+        <input id="r-cust" placeholder="Customer Name" style="flex:1;min-width:110px" />
+        <input id="r-phone" placeholder="Phone (e.g. 9198...)" style="flex:1;min-width:110px" />
+        <input id="r-dev" placeholder="Device / Issue (e.g. Display)" style="flex:1.4;min-width:130px" />
+        <input id="r-amt" type="number" placeholder="Est. Bill" style="width:85px" />
+        <button class="teal" onclick="addRepair()">+ Ticket</button>
+      </div>
+      <div style="overflow:auto">
+        <table>
+          <thead><tr><th>Customer</th><th>Job</th><th>Bill</th><th>Stage</th><th>WhatsApp</th></tr></thead>
+          <tbody id="rep-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const DEFAULT_INV = [
+  { id: 1, name: "iPhone 15 (128GB)", qty: 4, price: 62900 },
+  { id: 2, name: "Samsung A55 5G", qty: 2, price: 32500 },
+  { id: 3, name: "OnePlus Nord CE4", qty: 6, price: 23999 },
+  { id: 4, name: "20W USB-C Fast Charger", qty: 1, price: 999 }
+];
+const DEFAULT_REP = [
+  { id: 101, cust: "Rahul Sharma", phone: "919800000001", dev: "iPhone 13 Screen", amt: 4500, stage: "Ready" },
+  { id: 102, cust: "Amit Verma", phone: "919800000002", dev: "Battery Replacement", amt: 1800, stage: "In Repair" }
+];
+
+const q = new URLSearchParams(location.search);
+if (q.get("name")) document.getElementById("shop-title").textContent = `${q.get("name")} — Shop Manager UI`;
+if (q.get("cur") && ["INR","AED","USD","GBP"].includes(q.get("cur"))) document.getElementById("cur").value = q.get("cur");
+if (q.get("name")) {
+  document.getElementById("back-link").href = `index.html?name=${encodeURIComponent(q.get("name"))}&city=${encodeURIComponent(q.get("city") || "Aligarh")}&phone=${encodeURIComponent(q.get("phone") || "919999999999")}&niche=electronics`;
+}
+
+let inv = JSON.parse(localStorage.getItem("lm_shop_inv") || "null") || DEFAULT_INV;
+let rep = JSON.parse(localStorage.getItem("lm_shop_rep") || "null") || DEFAULT_REP;
+
+function save() {
+  localStorage.setItem("lm_shop_inv", JSON.stringify(inv));
+  localStorage.setItem("lm_shop_rep", JSON.stringify(rep));
+}
+function fmt(n) {
+  const c = document.getElementById("cur").value;
+  return `${c} ${Number(n).toLocaleString()}`;
+}
+function addProduct() {
+  const name = document.getElementById("p-name").value.trim();
+  const qty = Number(document.getElementById("p-qty").value);
+  const price = Number(document.getElementById("p-price").value);
+  if (!name || price <= 0 || qty < 0) return;
+  inv.unshift({ id: Date.now(), name, qty, price });
+  document.getElementById("p-name").value = "";
+  save(); render();
+}
+function sellOne(id) {
+  const item = inv.find(x => x.id === id);
+  if (item && item.qty > 0) { item.qty -= 1; save(); render(); }
+}
+function addRepair() {
+  const cust = document.getElementById("r-cust").value.trim();
+  const phone = document.getElementById("r-phone").value.replace(/[^0-9]/g, "");
+  const dev = document.getElementById("r-dev").value.trim();
+  const amt = Number(document.getElementById("r-amt").value) || 0;
+  if (!cust || !dev) return;
+  rep.unshift({ id: Date.now(), cust, phone, dev, amt, stage: "Pending" });
+  document.getElementById("r-cust").value = "";
+  document.getElementById("r-dev").value = "";
+  save(); render();
+}
+function nextStage(id) {
+  const order = ["Pending", "In Repair", "Ready", "Delivered"];
+  const r = rep.find(x => x.id === id);
+  if (!r) return;
+  r.stage = order[(order.indexOf(r.stage) + 1) % order.length];
+  save(); render();
+}
+function esc(s) {
+  const d = document.createElement("div"); d.textContent = String(s); return d.innerHTML;
+}
+function render() {
+  const stockVal = inv.reduce((a, b) => a + b.qty * b.price, 0);
+  const lowCount = inv.filter(x => x.qty <= 2).length;
+  const openRep = rep.filter(x => x.stage !== "Delivered").length;
+  const repRev = rep.reduce((a, b) => a + b.amt, 0);
+  document.getElementById("kpis").innerHTML = [
+    ["Total Inventory Value", fmt(stockVal)],
+    ["Total SKUs", inv.length],
+    ["Low Stock Alerts (<=2)", lowCount],
+    ["Repair Pipeline", `${openRep} active (${fmt(repRev)})`]
+  ].map(([l, v]) => `<div class="card"><div class="muted">${l}</div><div class="kpi">${v}</div></div>`).join("");
+  document.getElementById("stock-note").textContent = `${inv.reduce((a, b) => a + b.qty, 0)} total units`;
+
+  document.getElementById("inv-body").innerHTML = inv.map(x => {
+    const badge = x.qty === 0 ? `<span class="badge low">Out</span>` : x.qty <= 2 ? `<span class="badge warn">Low</span>` : `<span class="badge ok">In Stock</span>`;
+    return `<tr><td>${esc(x.name)}</td><td>${x.qty}</td><td>${fmt(x.price)}</td><td>${badge}</td><td><button class="sm" onclick="sellOne(${x.id})">-1 Sold</button></td></tr>`;
+  }).join("");
+
+  document.getElementById("rep-body").innerHTML = rep.map(r => {
+    const msg = encodeURIComponent(`Hi ${r.cust}, update for ${r.dev}: Status is ${r.stage}. Bill: ${fmt(r.amt)}. Thank you!`);
+    const wa = r.phone ? `<a style="color:#10b981;font-weight:700;text-decoration:none" target="_blank" href="https://wa.me/${r.phone}?text=${msg}">Send Bill</a>` : "-";
+    return `<tr><td>${esc(r.cust)}</td><td>${esc(r.dev)}</td><td>${fmt(r.amt)}</td><td><button class="sm" onclick="nextStage(${r.id})">${esc(r.stage)}</button></td><td>${wa}</td></tr>`;
+  }).join("");
+}
+render();
+</script>
+</body>
+</html>

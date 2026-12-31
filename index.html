@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title id="doc-title">Business Preview — Modern Lead Website</title>
+  <meta name="description" content="Mobile-first business website with instant WhatsApp booking, Google Maps directions, and automated lead capture." />
+  <style>
+    :root{--bg:#0b1120;--panel:#111a2e;--line:#1e2c4a;--text:#f1f5f9;--muted:#94a3b8;--acc:#2563eb;--acc2:#10b981;}
+    *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+    .wrap{max-width:1060px;margin:0 auto;padding:0 18px}
+    header{position:sticky;top:0;z-index:20;background:rgba(11,17,32,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:12px 0;gap:12px}
+    .brand{font-weight:800;font-size:18px;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
+    .dot{width:10px;height:10px;border-radius:50%;background:var(--acc2);display:inline-block}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;border-radius:10px;font-weight:700;text-decoration:none;border:none;cursor:pointer;font-size:14px}
+    .btn-wa{background:var(--acc2);color:#042f2e}
+    .btn-pri{background:var(--acc);color:#fff}
+    .btn-out{background:transparent;color:var(--text);border:1px solid var(--line)}
+    .hero{padding:52px 0 36px;display:grid;grid-template-columns:1.25fr .95fr;gap:24px;align-items:center}
+    @media(max-width:820px){.hero{grid-template-columns:1fr;padding:30px 0 22px}}
+    .pill{display:inline-block;padding:5px 12px;border-radius:999px;background:#172554;color:#60a5fa;font-size:12px;font-weight:700;margin-bottom:12px}
+    h1{margin:0 0 12px;font-size:clamp(28px,4.5vw,44px);line-height:1.12}
+    .lead{color:var(--muted);font-size:16px;margin:0 0 20px}
+    .cta-row{display:flex;flex-wrap:wrap;gap:10px}
+    .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+    .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0 34px}
+    @media(max-width:820px){.grid3{grid-template-columns:1fr}}
+    h2{font-size:24px;margin:28px 0 12px}
+    .muted{color:var(--muted)}
+    .stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+    .stat{background:#0d1527;border:1px solid var(--line);border-radius:10px;padding:12px;text-align:center}
+    .stat strong{display:block;font-size:20px;color:#38bdf8}
+    .stat span{font-size:12px;color:var(--muted)}
+    input,select,textarea{width:100%;padding:11px 12px;border-radius:9px;border:1px solid var(--line);background:#090f1d;color:var(--text);font-size:14px;margin-bottom:10px}
+    .float-wa{position:fixed;right:18px;bottom:18px;z-index:30;background:#25D366;color:#042f2e;font-weight:800;padding:12px 18px;border-radius:999px;text-decoration:none;box-shadow:0 10px 25px rgba(0,0,0,.45)}
+    .demo-banner{background:#1e293b;color:#cbd5e1;font-size:12px;text-align:center;padding:6px 10px;border-bottom:1px solid var(--line)}
+    footer{border-top:1px solid var(--line);padding:20px 0 70px;margin-top:30px;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  </style>
+</head>
+<body>
+  <div class="demo-banner" id="banner">
+    Interactive Preview by <strong>Prince Pratap Studio</strong> • Quick Switch:
+    <a href="?niche=electronics&name=Apex%20Mobile%20Store&city=Mathura" style="color:#38bdf8;margin:0 6px">Mobile Store + Manager</a>|
+    <a href="?niche=clinic&name=Apex%20Dental%20Clinic&city=Aligarh" style="color:#38bdf8;margin:0 6px">Dental Clinic</a>|
+    <a href="?niche=coaching&name=Apex%20Coaching&city=Noida" style="color:#38bdf8;margin:0 6px">Coaching</a>|
+    <a href="?niche=gym&name=Pulse%20Fitness&city=Mathura" style="color:#38bdf8;margin:0 6px">Gym</a>|
+    <a href="?niche=salon&name=Signature%20Salon&city=London" style="color:#38bdf8;margin:0 6px">Salon</a>|
+    <a href="?niche=trade&name=Modern%20Furniture&city=Agra" style="color:#38bdf8;margin:0 6px">Showroom</a>
+  </div>
+  <header>
+    <div class="wrap nav">
+      <div class="brand"><span class="dot"></span><span id="nav-name">Apex Care Clinic</span></div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <a id="nav-call" class="btn btn-out" href="#">Call Now</a>
+        <a id="nav-wa" class="btn btn-wa" href="#">WhatsApp</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <span class="pill" id="hero-pill">TRUSTED LOCAL SPECIALISTS • ALIGARH</span>
+        <h1 id="hero-title">Trusted Care &amp; Fast Booking in <span id="hero-city">Your City</span></h1>
+        <p class="lead" id="hero-sub">Stop losing mobile searchers on Google Maps. View verified services, transparent pricing, directions, and book a confirmed slot on WhatsApp in 10 seconds.</p>
+        <div class="cta-row">
+          <a id="hero-wa" class="btn btn-wa" href="#">Book via WhatsApp Now</a>
+          <a href="#book" class="btn btn-pri">Request Quick Callback</a>
+        </div>
+        <div class="stat-row">
+          <div class="stat"><strong>4.8 ★</strong><span>Google Rated</span></div>
+          <div class="stat"><strong>&lt; 2s</strong><span>Mobile Load</span></div>
+          <div class="stat"><strong>24/7</strong><span>WhatsApp Lead</span></div>
+        </div>
+      </div>
+
+      <div class="card" id="book">
+        <h3 style="margin:0 0 6px">Instant Enquiry / Appointment</h3>
+        <p class="muted" style="margin:0 0 14px;font-size:13px">Directly sends your request to our desk on WhatsApp for fast confirmation.</p>
+        <form onsubmit="return sendToWa(event)">
+          <input id="f-name" type="text" placeholder="Your Full Name" required />
+          <input id="f-phone" type="tel" placeholder="Phone / WhatsApp Number" required />
+          <select id="f-service"></select>
+          <textarea id="f-msg" rows="2" placeholder="Preferred date / time or question"></textarea>
+          <button type="submit" class="btn btn-wa" style="width:100%">Send on WhatsApp →</button>
+        </form>
+      </div>
+    </section>
+
+    <section>
+      <h2 id="svc-heading">Core Services</h2>
+      <div class="grid3" id="svc-grid"></div>
+    </section>
+
+    <section class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px">
+      <div>
+        <h3 style="margin:0 0 4px">Find Us Easily on Google Maps</h3>
+        <p class="muted" style="margin:0;font-size:14px" id="loc-line">Verified local address • Open Mon–Sat</p>
+      </div>
+      <a id="map-btn" class="btn btn-pri" target="_blank" rel="noopener" href="#">Open Directions in Google Maps</a>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span id="foot-copy">© 2026 Local Business Demo</span>
+    <span>Preview by <a href="mailto:princepratap9627@gmail.com" style="color:#38bdf8;text-decoration:none">Prince Pratap Singh</a> • Mobile-First • SSL • LocalBusiness SEO Ready</span>
+  </footer>
+
+  <a id="float-wa" class="float-wa" href="#">💬 WhatsApp Us</a>
+
+<script>
+const NICHES = {
+  electronics: {
+    pill: "MOBILE • LAPTOP SALES & REPAIR STORE",
+    title: "Latest Smartphones, EMI & Same-Day Repair",
+    sub: "Check live stock, exchange values, EMI plans, track your repair status live, or book on WhatsApp in 10 seconds — plus ask about our Shop Management UI.",
+    services: [
+      ["New & Certified Used Phones", "iPhone, Samsung, OnePlus & accessories with warranty, exchange offers, and quick WhatsApp price quotes."],
+      ["Express Screen & Battery Repair", "Same-day display, battery, and motherboard diagnostics with live repair ticket tracking."],
+      ["Shop Inventory & Billing Demo", "Includes interactive stock & GST/WhatsApp bill management preview for store owners → <a id='mgr-link' href='shop-manager.html' style='color:#10b981;font-weight:700'>Open Shop Manager UI</a>"]
+    ]
+  },
+  clinic: {
+    pill: "DENTAL & HEALTHCARE SPECIALISTS",
+    title: "Painless Care & Same-Day Appointments",
+    sub: "Modern digital checkups, transparent treatment options, and instant WhatsApp slot booking for families.",
+    services: [
+      ["Root Canal & Implants", "Modern rotary RCT, digital X-rays, and long-lasting dental implants with clear upfront estimates."],
+      ["Braces & Smile Design", "Clear aligners, teeth whitening, scaling, and cosmetic dentistry with flexible visits."],
+      ["Emergency Pain Relief", "Fast same-day assessment for toothache, swelling, and pediatric dental care."]
+    ]
+  },
+  coaching: {
+    pill: "RESULTS-DRIVEN COACHING & TEST PREP",
+    title: "Structured Batches & Free Demo Classes",
+    sub: "Dedicated faculty, weekly mock tests, doubt counters, and instant batch fee details on WhatsApp.",
+    services: [
+      ["Foundation & Boards", "Small batch sizes with concept-first teaching and regular parent progress updates."],
+      ["Competitive Exam Prep", "Daily practice sheets, timed mock exams, and rank-improvement mentoring."],
+      ["Free Demo Session", "Book a 2-day free trial class directly via WhatsApp before enrolling."]
+    ]
+  },
+  gym: {
+    pill: "FITNESS • STRENGTH • TRANSFORMATION",
+    title: "Claim Your Free Trial Day Pass Today",
+    sub: "Certified trainers, modern machines, personalized fat-loss/muscle plans, and flexible morning/evening slots.",
+    services: [
+      ["Strength & Conditioning", "Full free-weight zone, cable stations, and progressive overload programming."],
+      ["1-on-1 Personal Training", "Custom workout + simple home-cooked diet roadmap tailored to your schedule."],
+      ["Flexible Plans", "Monthly, quarterly, and annual student/couple memberships with zero hidden fees."]
+    ]
+  },
+  service: {
+    pill: "VERIFIED LOCAL SERVICE & FAST DISPATCH",
+    title: "Same-Day Service & Free Quote",
+    sub: "Transparent pricing, verified local technicians, and fast response directly via phone or WhatsApp.",
+    services: [
+      ["Fast Inspection & Quote", "Clear upfront estimate before work begins — no surprise add-on charges."],
+      ["Quality Guarantee", "Clean workmanship using reliable parts and tools with post-service support."],
+      ["Emergency Support", "Priority dispatch across the city — message directly on WhatsApp for ETA."]
+    ]
+  },
+  trade: {
+    pill: "WHOLESALE MANUFACTURING & SUPPLY",
+    title: "Factory-Direct Catalogue & Bulk Quotes",
+    sub: "Explore verified product specifications, minimum order quantities, and request GST-ready wholesale quotes directly on WhatsApp.",
+    services: [
+      ["Wholesale & Export Orders", "Consistent quality inspection, custom branding, and reliable pan-India / export dispatch."],
+      ["Fast Quotation Desk", "Share required SKUs and quantity on WhatsApp for same-day rate sheets."],
+      ["Custom Manufacturing", "Built-to-order finishes, bulk packaging, and dealer partner pricing."]
+    ]
+  },
+  salon: {
+    pill: "HAIR • SKIN • GROOMING STUDIO",
+    title: "Book Your Chair & Skip the Wait",
+    sub: "Signature haircuts, grooming, bridal & skincare packages with zero-wait WhatsApp slot booking.",
+    services: [
+      ["Hair & Styling", "Precision cuts, coloring, keratin & beard styling by experienced stylists."],
+      ["Skin & Bridal Packages", "Customized facials, cleanups, and event grooming bundles."],
+      ["Instant Slot Booking", "Reserve your preferred stylist and time slot in 10 seconds on WhatsApp."]
+    ]
+  }
+};
+
+const params = new URLSearchParams(location.search);
+const bizName = params.get("name") || "Apex Mobile & Tech Store";
+const city = params.get("city") || "Mathura";
+const phoneRaw = (params.get("phone") || "919999999999").replace(/[^0-9]/g, "");
+const nicheKey = NICHES[params.get("niche")] ? params.get("niche") : "electronics";
+const n = NICHES[nicheKey];
+
+document.getElementById("doc-title").textContent = `${bizName} — ${city}`;
+document.getElementById("nav-name").textContent = bizName;
+document.getElementById("hero-pill").textContent = `${n.pill} • ${city.toUpperCase()}`;
+document.getElementById("hero-title").textContent = `${n.title} in ${city}`;
+document.getElementById("hero-sub").textContent = n.sub;
+document.getElementById("loc-line").textContent = `${bizName} • ${city} • Open Mon–Sat`;
+document.getElementById("foot-copy").textContent = `© 2026 ${bizName} (${city})`;
+
+const defaultWaText = encodeURIComponent(`Hi ${bizName}, I visited your website preview and want to enquire.`);
+const waHref = `https://wa.me/${phoneRaw}?text=${defaultWaText}`;
+["nav-wa", "hero-wa", "float-wa"].forEach(id => {
+  const el = document.getElementById(id);
+  el.href = waHref; el.target = "_blank"; el.rel = "noopener";
+});
+document.getElementById("nav-call").href = `tel:+${phoneRaw}`;
+document.getElementById("map-btn").href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(bizName + " " + city)}`;
+
+const svcGrid = document.getElementById("svc-grid");
+const sel = document.getElementById("f-service");
+const inferredCur = phoneRaw.startsWith("971") ? "AED" : phoneRaw.startsWith("44") ? "GBP" : (phoneRaw.startsWith("1") || phoneRaw.startsWith("61")) ? "USD" : "INR";
+const mgrHref = `shop-manager.html?name=${encodeURIComponent(bizName)}&city=${encodeURIComponent(city)}&phone=${encodeURIComponent(phoneRaw)}&cur=${inferredCur}`;
+n.services.forEach(([title, desc]) => {
+  const card = document.createElement("div");
+  card.className = "card";
+  card.innerHTML = `<h3 style="margin:0 0 8px;color:#38bdf8">${title}</h3><p class="muted" style="margin:0;font-size:14px">${desc}</p>`;
+  svcGrid.appendChild(card);
+  const opt = document.createElement("option");
+  opt.value = title; opt.textContent = title;
+  sel.appendChild(opt);
+});
+const mgrEl = document.getElementById("mgr-link");
+if (mgrEl) mgrEl.href = mgrHref;
+
+function sendToWa(e) {
+  e.preventDefault();
+  const cName = document.getElementById("f-name").value.trim();
+  const cPhone = document.getElementById("f-phone").value.trim();
+  const svc = document.getElementById("f-service").value;
+  const note = document.getElementById("f-msg").value.trim();
+  const msg = `Hello ${bizName},\nName: ${cName}\nPhone: ${cPhone}\nService: ${svc}${note ? "\nNote: " + note : ""}`;
+  window.open(`https://wa.me/${phoneRaw}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+  return false;
+}
+</script>
+</body>
+</html>
