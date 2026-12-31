@@ -1,0 +1,612 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title id="doc-title">Shree Balaji Repo Auto Yard — Verified Bank-Seized Cars &amp; Bikes</title>
+  <meta name="description" content="Browse verified repossessed cars, bikes, scooters & commercial vehicles with transparent pricing, RC/NOC status, inspection videos, and instant WhatsApp booking." />
+  <style>
+    :root{
+      --bg:#070d19;--panel:#0f182c;--panel2:#0b1324;--line:#1e2f52;
+      --text:#f8fafc;--muted:#94a3b8;--acc:#2563eb;--acc2:#10b981;--amber:#f59e0b;--rose:#ef4444;--sky:#38bdf8;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+    .wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+    .top-strip{background:#111c33;border-bottom:1px solid var(--line);font-size:12px;color:#cbd5e1;padding:6px 12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+    .top-strip a{color:var(--sky);text-decoration:none;font-weight:600}
+    header{position:sticky;top:0;z-index:30;background:rgba(7,13,25,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:12px 0;gap:10px;flex-wrap:wrap}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;letter-spacing:-.02em}
+    .badge-dot{width:11px;height:11px;border-radius:50%;background:var(--acc2);box-shadow:0 0 10px var(--acc2)}
+    .nav-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 14px;border-radius:9px;font-weight:700;font-size:13px;border:none;cursor:pointer;text-decoration:none;transition:.15s}
+    .btn:active{transform:scale(.98)}
+    .btn-wa{background:var(--acc2);color:#042f2e}
+    .btn-pri{background:var(--acc);color:#fff}
+    .btn-adm{background:#1e293b;color:#f8fafc;border:1px solid #334155}
+    .btn-out{background:transparent;color:var(--text);border:1px solid var(--line)}
+    .btn-sm{padding:6px 10px;font-size:12px;border-radius:7px}
+
+    .hero{padding:28px 0 20px;display:grid;grid-template-columns:1.3fr .9fr;gap:20px;align-items:center}
+    @media(max-width:860px){.hero{grid-template-columns:1fr;padding:20px 0 14px}}
+    .pill{display:inline-block;padding:4px 11px;border-radius:999px;background:#0f294a;color:var(--sky);font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;margin-bottom:10px}
+    h1{margin:0 0 10px;font-size:clamp(24px,4vw,38px);line-height:1.15}
+    .lead{color:var(--muted);font-size:14.5px;margin:0 0 16px}
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+    @media(max-width:600px){.stats{grid-template-columns:repeat(2,1fr)}}
+    .stat{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:11px;text-align:center}
+    .stat strong{display:block;font-size:20px;color:var(--sky)}
+    .stat span{font-size:11.5px;color:var(--muted)}
+
+    .trust-card{background:linear-gradient(145deg,#101c34,#0b1324);border:1px solid var(--line);border-radius:14px;padding:16px}
+    .trust-list{list-style:none;padding:0;margin:10px 0 14px;display:grid;gap:7px;font-size:13px;color:#cbd5e1}
+    .trust-list li::before{content:"✓ ";color:var(--acc2);font-weight:900}
+
+    .controls{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:12px;margin:12px 0 18px;display:grid;gap:10px}
+    .tabs{display:flex;gap:7px;flex-wrap:wrap}
+    .tab{padding:7px 13px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);color:var(--muted);font-weight:700;font-size:12.5px;cursor:pointer}
+    .tab.active{background:var(--acc);border-color:var(--acc);color:#fff}
+    .filter-row{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px}
+    @media(max-width:720px){.filter-row{grid-template-columns:1fr}}
+    input,select,textarea{width:100%;padding:9px 11px;border-radius:8px;border:1px solid var(--line);background:#080e1c;color:var(--text);font-size:13.5px}
+
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:16px;margin-bottom:32px}
+    .vcard{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:.15s}
+    .vcard:hover{border-color:#3b82f6;transform:translateY(-2px)}
+    .vimg-wrap{position:relative;height:182px;background:#080e1c;overflow:hidden;cursor:pointer}
+    .vimg-wrap img,.vimg-wrap svg{width:100%;height:100%;object-fit:cover;display:block}
+    .vstatus{position:absolute;top:10px;left:10px;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:800;text-transform:uppercase}
+    .st-Available{background:#064e3b;color:#34d399;border:1px solid #10b981}
+    .st-Booked{background:#451a03;color:#fbbf24;border:1px solid #f59e0b}
+    .st-Sold{background:#450a0a;color:#fca5a5;border:1px solid #ef4444}
+    .vlot{position:absolute;bottom:8px;left:10px;background:rgba(7,13,25,.82);padding:3px 8px;border-radius:6px;font-size:11px;color:#cbd5e1;font-weight:700}
+    .vmedia-tag{position:absolute;top:10px;right:10px;background:rgba(7,13,25,.85);padding:3px 8px;border-radius:6px;font-size:11px;color:var(--sky);font-weight:700}
+    .vbody{padding:14px;display:flex;flex-direction:column;flex:1;gap:8px}
+    .vtitle{margin:0;font-size:16px;font-weight:800;cursor:pointer}
+    .vmeta{display:flex;flex-wrap:wrap;gap:6px;font-size:11.5px;color:#cbd5e1}
+    .chip{background:var(--panel2);border:1px solid var(--line);padding:3px 7px;border-radius:6px}
+    .price-row{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-top:4px}
+    .vprice{font-size:21px;font-weight:900;color:#34d399}
+    .vsave{font-size:11.5px;color:#fbbf24;font-weight:700}
+    .vactions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto;padding-top:6px}
+
+    .loc-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:28px}
+    footer{border-top:1px solid var(--line);padding:18px 0 74px;font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+    .float-wa{position:fixed;right:16px;bottom:16px;z-index:25;background:#25D366;color:#042f2e;font-weight:800;padding:11px 17px;border-radius:999px;text-decoration:none;box-shadow:0 10px 25px rgba(0,0,0,.5)}
+
+    /* Modals */
+    .modal-bg{display:none;position:fixed;inset:0;z-index:50;background:rgba(2,6,23,.82);backdrop-filter:blur(4px);align-items:center;justify-content:center;padding:14px;overflow:auto}
+    .modal-bg.open{display:flex}
+    .modal{background:var(--panel);border:1px solid var(--line);border-radius:16px;max-width:760px;width:100%;max-height:92vh;overflow:auto;padding:18px;position:relative}
+    .modal-head{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:14px}
+    .close-btn{background:#1e293b;color:#fff;border:none;border-radius:8px;padding:6px 11px;cursor:pointer;font-weight:800}
+    .gallery-main{width:100%;height:260px;border-radius:11px;overflow:hidden;background:#080e1c;margin-bottom:8px}
+    .gallery-main img,.gallery-main svg{width:100%;height:100%;object-fit:cover}
+    .thumbs{display:flex;gap:8px;overflow:auto;padding-bottom:4px;margin-bottom:12px}
+    .thumb{width:68px;height:48px;border-radius:7px;overflow:hidden;border:2px solid transparent;cursor:pointer;flex-shrink:0}
+    .thumb.active{border-color:var(--sky)}
+    .thumb img,.thumb svg{width:100%;height:100%;object-fit:cover}
+    .spec-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+    @media(max-width:560px){.spec-grid{grid-template-columns:repeat(2,1fr)}}
+    .spec-box{background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:9px;font-size:12.5px}
+    .spec-box span{display:block;color:var(--muted);font-size:11px}
+    .video-box{margin:12px 0;border-radius:11px;overflow:hidden;border:1px solid var(--line);background:#000}
+    .video-box iframe{width:100%;height:260px;border:0;display:block}
+    .emi-box{background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:12px;margin:12px 0}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    @media(max-width:600px){.form-grid{grid-template-columns:1fr}}
+    .adm-table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:10px}
+    .adm-table th,.adm-table td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}
+    .compress-note{font-size:12px;color:#34d399;margin:4px 0 8px}
+  </style>
+</head>
+<body>
+  <div class="top-strip">
+    <span><strong>Repo Auto Yard Demo</strong> • Fast Mobile Stock Catalogue + Owner Upload Panel</span>
+    <span><a href="index.html">← Back to All Business Demos</a></span>
+  </div>
+
+  <header>
+    <div class="wrap nav">
+      <div class="brand">
+        <span class="badge-dot"></span>
+        <div>
+          <div id="yard-name">Shree Balaji Repo Auto Yard</div>
+          <div id="yard-sub" style="font-size:11.5px;color:var(--muted);font-weight:500">Mathura • Bank-Seized Cars &amp; Bikes Stock</div>
+        </div>
+      </div>
+      <div class="nav-actions">
+        <button class="btn btn-adm" onclick="openAdmin()">⚙ Owner Admin (Add Vehicle)</button>
+        <a id="nav-call" class="btn btn-out" href="#">📞 Call Yard</a>
+        <a id="nav-wa" class="btn btn-wa" href="#" target="_blank" rel="noopener">💬 WhatsApp</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <span class="pill" id="hero-pill">BANK REPO &amp; AUCTION STOCK • MATHURA</span>
+        <h1>Verified Seized Cars &amp; Bikes — Direct Yard Prices</h1>
+        <p class="lead">No broker confusion. Check live stock availability, real photos, inspection videos, RC/NOC status, and book a physical yard visit on WhatsApp in 10 seconds.</p>
+        <div class="stats" id="stats-row"></div>
+      </div>
+
+      <div class="trust-card">
+        <strong style="font-size:15px">Why Dealers &amp; Buyers Book Directly From Here</strong>
+        <ul class="trust-list">
+          <li>Real-time <strong>Available / Booked / Sold</strong> stock status</li>
+          <li>Verified Yard Lot No., Model Year &amp; RC/NOC info</li>
+          <li>Walkaround video + multi-photo inspection on phone</li>
+          <li>1-click WhatsApp slot booking directly with Yard Manager</li>
+        </ul>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-pri" style="flex:1" onclick="openAdmin()">+ Test Adding Your Own Bike/Car</button>
+          <a id="hero-wa" class="btn btn-wa" href="#" target="_blank" rel="noopener">Ask Stock List</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="controls">
+      <div class="tabs" id="cat-tabs">
+        <button class="tab active" onclick="setCat('ALL', this)">All Stock</button>
+        <button class="tab" onclick="setCat('Car', this)">Cars &amp; SUVs</button>
+        <button class="tab" onclick="setCat('Bike', this)">Bikes</button>
+        <button class="tab" onclick="setCat('Scooter', this)">Scooters</button>
+        <button class="tab" onclick="setCat('Commercial', this)">Commercial</button>
+      </div>
+      <div class="filter-row">
+        <input id="q-search" oninput="render()" placeholder="Search vehicle (e.g. Swift, Splendor, Bullet, Scorpio, 2023)..." />
+        <select id="q-status" onchange="render()">
+          <option value="ALL">Status: All</option>
+          <option value="Available">Available Only</option>
+          <option value="Booked">Booked Only</option>
+          <option value="Sold">Sold</option>
+        </select>
+        <select id="q-sort" onchange="render()">
+          <option value="newest">Sort: Latest Added</option>
+          <option value="low">Price: Low to High</option>
+          <option value="high">Price: High to Low</option>
+          <option value="year">Model Year: Newest</option>
+        </select>
+      </div>
+    </section>
+
+    <section>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px">
+        <h2 style="margin:0;font-size:20px" id="list-heading">Live Yard Inventory</h2>
+        <span style="font-size:12.5px;color:var(--muted)" id="result-cnt"></span>
+      </div>
+      <div class="grid" id="v-grid"></div>
+    </section>
+
+    <section class="loc-card">
+      <div>
+        <h3 style="margin:0 0 4px">Visit Our Vehicle Yard for Physical Inspection</h3>
+        <p style="margin:0;color:var(--muted);font-size:13.5px" id="loc-text">Yard Open Mon–Sun (9:30 AM – 6:30 PM) • Bring ID for yard entry &amp; test start</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <a id="map-btn" class="btn btn-pri" target="_blank" rel="noopener" href="#">📍 Open Yard Location</a>
+        <a id="loc-wa" class="btn btn-wa" target="_blank" rel="noopener" href="#">Schedule Visit</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span id="foot-copy">© 2026 Shree Balaji Repo Auto Yard</span>
+    <span>Demo Built by <a href="mailto:princepratap9627@gmail.com" style="color:var(--sky);text-decoration:none">Prince Pratap Singh</a> • ₹0 Cloud Ready</span>
+  </footer>
+
+  <a id="float-wa" class="float-wa" href="#" target="_blank" rel="noopener">💬 Book Yard Visit</a>
+
+  <!-- Vehicle Detail Modal -->
+  <div class="modal-bg" id="detail-modal" onclick="if(event.target===this)closeDetail()">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <h3 style="margin:0;font-size:18px" id="d-title">Vehicle</h3>
+          <div style="font-size:12px;color:var(--muted)" id="d-sub"></div>
+        </div>
+        <button class="close-btn" onclick="closeDetail()">✕ Close</button>
+      </div>
+      <div class="gallery-main" id="d-main-img"></div>
+      <div class="thumbs" id="d-thumbs"></div>
+      <div class="spec-grid" id="d-specs"></div>
+      <p id="d-notes" style="font-size:13.5px;color:#cbd5e1;margin:0 0 12px"></p>
+      <div id="d-video-wrap"></div>
+
+      <div class="emi-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px">
+          <strong style="font-size:13.5px">Quick Refinance / EMI Check (Indicative)</strong>
+          <span style="font-size:12px;color:var(--sky)" id="emi-out"></span>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:12px;color:var(--muted)">
+          <label>Down Payment: <strong id="dp-lbl" style="color:#fff">30%</strong>
+            <input id="dp-range" type="range" min="15" max="70" value="30" oninput="calcEmi()" />
+          </label>
+          <label>Tenure: <strong id="ten-lbl" style="color:#fff">24 Months</strong>
+            <input id="ten-range" type="range" min="12" max="48" step="6" value="24" oninput="calcEmi()" />
+          </label>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+        <a id="d-wa" class="btn btn-wa" style="flex:1" target="_blank" rel="noopener" href="#">💬 Book Inspection on WhatsApp</a>
+        <a id="d-call" class="btn btn-pri" href="#">📞 Call Yard Office</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Owner Admin Modal -->
+  <div class="modal-bg" id="admin-modal" onclick="if(event.target===this)closeAdmin()">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <h3 style="margin:0;font-size:18px">Yard Owner Admin Panel (Live Interactive Demo)</h3>
+          <div style="font-size:12px;color:var(--muted)">Add bikes/cars with auto-compressed mobile photos &amp; YouTube Shorts/video links</div>
+        </div>
+        <button class="close-btn" onclick="closeAdmin()">✕ Close</button>
+      </div>
+
+      <div id="pin-gate" style="background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:14px;margin-bottom:14px">
+        <strong style="display:block;margin-bottom:6px;font-size:13.5px">Owner Login PIN (Demo PIN: <code>1234</code>)</strong>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <input id="adm-pin" type="password" value="1234" style="max-width:150px" placeholder="Enter PIN" />
+          <button class="btn btn-pri" onclick="unlockAdmin()">Unlock Owner Mode</button>
+          <span style="font-size:12px;color:var(--muted);align-self:center">Pre-filled for instant live demo testing</span>
+        </div>
+      </div>
+
+      <div id="adm-body" style="display:none">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">
+          <button class="btn btn-wa" onclick="shareStockWa()">📲 Share Available Stock List on WhatsApp</button>
+          <button class="btn btn-out" onclick="resetDemo()">↺ Reset Sample Stock</button>
+        </div>
+
+        <form onsubmit="return addVehicle(event)" style="background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:16px">
+          <strong style="display:block;margin-bottom:10px;font-size:14.5px">+ Add New Repo Car / Bike</strong>
+          <div class="form-grid">
+            <input id="a-title" placeholder="Vehicle Name (e.g. Maruti Baleno Delta)" required />
+            <select id="a-cat">
+              <option value="Car">Car / SUV</option>
+              <option value="Bike">Bike</option>
+              <option value="Scooter">Scooter</option>
+              <option value="Commercial">Commercial</option>
+            </select>
+            <input id="a-price" type="number" min="5000" placeholder="Yard Price in ₹ (e.g. 425000)" required />
+            <input id="a-mkt" type="number" min="5000" placeholder="Market Value in ₹ (optional, e.g. 510000)" />
+            <input id="a-year" type="number" min="2008" max="2027" value="2022" placeholder="Model Year" required />
+            <input id="a-km" placeholder="KM / Condition (e.g. 34,000 km)" value="28,000 km" />
+            <select id="a-fuel">
+              <option value="Petrol">Petrol</option>
+              <option value="Diesel">Diesel</option>
+              <option value="CNG / Petrol">CNG / Petrol</option>
+              <option value="Electric">Electric</option>
+            </select>
+            <select id="a-noc">
+              <option value="RC + Bank NOC Ready">RC + Bank NOC Ready</option>
+              <option value="Bank Repo Form 35 Ready">Bank Repo Form 35 Ready</option>
+              <option value="RC Copy / Clearance Under Process">RC Copy / Clearance Under Process</option>
+            </select>
+            <input id="a-lot" placeholder="Lot ID (e.g. LOT-309)" value="LOT-309" />
+            <input id="a-yt" placeholder="YouTube / Shorts Video Link (Optional)" />
+          </div>
+          <label style="display:block;font-size:12px;color:var(--muted);margin:8px 0 4px">
+            Upload Photos (Auto-compressed in browser for ₹0 cloud storage!):
+          </label>
+          <input id="a-photos" type="file" accept="image/*" multiple onchange="handlePhotos(event)" />
+          <div id="compress-status" class="compress-note"></div>
+          <textarea id="a-notes" rows="2" placeholder="Inspection notes (engine condition, tyres, battery, bank seizure details)..."></textarea>
+          <button type="submit" class="btn btn-pri" style="width:100%">Publish Vehicle Live to Catalogue →</button>
+        </form>
+
+        <strong style="font-size:14px">Quick Stock Control (1-Click Status Update)</strong>
+        <div style="overflow:auto">
+          <table class="adm-table">
+            <thead><tr><th>Lot &amp; Vehicle</th><th>Price</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody id="adm-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+const p = new URLSearchParams(location.search);
+const YARD_NAME = p.get("yard") || p.get("name") || "Shree Balaji Repo Auto Yard";
+const YARD_CITY = p.get("city") || "Mathura";
+const YARD_PHONE = (p.get("phone") || "919999999999").replace(/[^0-9]/g, "");
+
+document.getElementById("doc-title").textContent = `${YARD_NAME} — Verified Repo Cars & Bikes (${YARD_CITY})`;
+document.getElementById("yard-name").textContent = YARD_NAME;
+document.getElementById("yard-sub").textContent = `${YARD_CITY} • Bank-Seized Cars, Bikes & Auction Stock`;
+document.getElementById("hero-pill").textContent = `BANK REPO & AUCTION STOCK • ${YARD_CITY.toUpperCase()}`;
+document.getElementById("foot-copy").textContent = `© 2026 ${YARD_NAME} (${YARD_CITY})`;
+document.getElementById("loc-text").textContent = `${YARD_NAME}, ${YARD_CITY} • Open Mon–Sun (9:30 AM – 6:30 PM)`;
+document.getElementById("nav-call").href = `tel:+${YARD_PHONE}`;
+document.getElementById("d-call").href = `tel:+${YARD_PHONE}`;
+document.getElementById("map-btn").href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(YARD_NAME + " " + YARD_CITY)}`;
+
+const baseWa = `https://wa.me/${YARD_PHONE}?text=${encodeURIComponent("Namaste " + YARD_NAME + ", mujhe repo yard vehicles ki aaj ki stock details dekhni hai.")}`;
+["nav-wa","hero-wa","loc-wa","float-wa"].forEach(id => { document.getElementById(id).href = baseWa; });
+
+function svgCard(cat, title, year, color, badge) {
+  const icons = {
+    Car: `<path d="M90 132 L115 95 L235 95 L268 128 L315 135 Q332 140 330 162 L72 162 Q70 140 90 132 Z" fill="${color}" stroke="#e2e8f0" stroke-width="2.5"/><path d="M124 101 L170 101 L170 127 L106 127 Z" fill="#0f172a"/><path d="M180 101 L229 101 L254 127 L180 127 Z" fill="#0f172a"/><circle cx="122" cy="164" r="20" fill="#0f172a" stroke="#cbd5e1" stroke-width="4"/><circle cx="122" cy="164" r="8" fill="#64748b"/><circle cx="276" cy="164" r="20" fill="#0f172a" stroke="#cbd5e1" stroke-width="4"/><circle cx="276" cy="164" r="8" fill="#64748b"/>`,
+    Bike: `<circle cx="125" cy="156" r="26" fill="#0f172a" stroke="#cbd5e1" stroke-width="5"/><circle cx="125" cy="156" r="10" fill="#64748b"/><circle cx="270" cy="156" r="26" fill="#0f172a" stroke="#cbd5e1" stroke-width="5"/><circle cx="270" cy="156" r="10" fill="#64748b"/><path d="M125 156 L170 112 L228 112 L245 88 L266 94 M170 112 L196 154 L235 120 L270 156" fill="none" stroke="${color}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><rect x="165" y="102" width="46" height="14" rx="6" fill="#e2e8f0"/>`,
+    Scooter: `<circle cx="130" cy="158" r="21" fill="#0f172a" stroke="#cbd5e1" stroke-width="5"/><circle cx="265" cy="158" r="21" fill="#0f172a" stroke="#cbd5e1" stroke-width="5"/><path d="M115 135 Q138 110 180 114 L188 145 L240 145 L234 92 L252 90 L265 158" fill="none" stroke="${color}" stroke-width="9" stroke-linecap="round"/><rect x="122" y="104" width="54" height="12" rx="6" fill="#cbd5e1"/>`,
+    Commercial: `<rect x="88" y="88" width="142" height="72" rx="6" fill="#1e293b" stroke="#94a3b8" stroke-width="2.5"/><path d="M232 104 L286 104 L310 134 L310 160 L232 160 Z" fill="${color}" stroke="#e2e8f0" stroke-width="2.5"/><rect x="242" y="112" width="42" height="22" rx="3" fill="#0f172a"/><circle cx="135" cy="164" r="19" fill="#0f172a" stroke="#cbd5e1" stroke-width="4"/><circle cx="275" cy="164" r="19" fill="#0f172a" stroke="#cbd5e1" stroke-width="4"/>`
+  };
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0b152b"/><stop offset="100%" stop-color="#172554"/></linearGradient></defs><rect width="400" height="220" fill="url(#g)"/><ellipse cx="200" cy="186" rx="145" ry="10" fill="rgba(0,0,0,.45)"/>${icons[cat] || icons.Car}<text x="200" y="36" text-anchor="middle" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="12" font-weight="700">${year} • ${badge}</text></svg>`;
+  return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+}
+
+const DEFAULT_VEHICLES = [
+  { id: 1, lot: "LOT-204", title: "Maruti Suzuki Swift VXi", cat: "Car", price: 465000, mkt: 555000, year: 2022, km: "34,200 km", fuel: "Petrol", noc: "RC + Bank NOC Ready", status: "Available", yt: "https://www.youtube.com/watch?v=aqz-KE-bpKQ", notes: "Single owner bank repo unit. Engine smooth, AC chilled, all 4 tyres 75%+, original paint check passed.", photos: [svgCard("Car","Swift VXi",2022,"#ef4444","BANK REPO STOCK"), svgCard("Car","Swift Side",2022,"#dc2626","INSPECTION VIEW")] },
+  { id: 2, lot: "LOT-209", title: "Royal Enfield Classic 350", cat: "Bike", price: 138000, mkt: 172000, year: 2023, km: "11,400 km", fuel: "Petrol", noc: "RC + Bank NOC Ready", status: "Available", yt: "", notes: "Dual-channel ABS, Stealth Black look, silent engine, yard inspection video shot this week.", photos: [svgCard("Bike","Classic 350",2023,"#38bdf8","VERIFIED REPO")] },
+  { id: 3, lot: "LOT-211", title: "Hero Splendor+ i3S", cat: "Bike", price: 54500, mkt: 68000, year: 2024, km: "8,900 km", fuel: "Petrol", noc: "Bank Repo Form 35 Ready", status: "Available", yt: "", notes: "High demand commuter bike, battery fresh, self-start working cleanly.", photos: [svgCard("Bike","Splendor+",2024,"#10b981","HIGH DEMAND")] },
+  { id: 4, lot: "LOT-215", title: "Hyundai Creta SX 1.5", cat: "Car", price: 890000, mkt: 1060000, year: 2021, km: "48,500 km", fuel: "Diesel", noc: "RC + Bank NOC Ready", status: "Booked", yt: "", notes: "Panoramic sunroof model, token received, backup enquiries open.", photos: [svgCard("Car","Creta SX",2021,"#60a5fa","SUV STOCK")] },
+  { id: 5, lot: "LOT-218", title: "Honda Activa 6G DLX", cat: "Scooter", price: 52000, mkt: 64000, year: 2023, km: "12,100 km", fuel: "Petrol", noc: "RC + Bank NOC Ready", status: "Available", yt: "", notes: "LED headlamp, smooth pickup, ready for immediate yard gate pass.", photos: [svgCard("Scooter","Activa 6G",2023,"#f59e0b","READY DELIVERY")] },
+  { id: 6, lot: "LOT-221", title: "Bajaj Pulsar NS200 BS6", cat: "Bike", price: 86000, mkt: 108000, year: 2022, km: "19,300 km", fuel: "Petrol", noc: "Bank Repo Form 35 Ready", status: "Available", yt: "", notes: "Clean fairing, disc brakes inspected, instant transfer paperwork guidance.", photos: [svgCard("Bike","Pulsar NS200",2022,"#a855f7","SPORTS REPO")] },
+  { id: 7, lot: "LOT-224", title: "Tata Ace Gold Diesel", cat: "Commercial", price: 345000, mkt: 420000, year: 2022, km: "41,000 km", fuel: "Diesel", noc: "RC + Bank NOC Ready", status: "Available", yt: "", notes: "Strong chassis, clean load body, ideal for local delivery & transport.", photos: [svgCard("Commercial","Tata Ace",2022,"#eab308","COMMERCIAL DEAL")] },
+  { id: 8, lot: "LOT-198", title: "Mahindra Scorpio Classic S", cat: "Car", price: 960000, mkt: 1120000, year: 2022, km: "39,000 km", fuel: "Diesel", noc: "RC + Bank NOC Ready", status: "Sold", yt: "", notes: "Delivered to Agra buyer within 4 days of listing.", photos: [svgCard("Car","Scorpio",2022,"#cbd5e1","SOLD OUT")] }
+];
+
+let vehicles = [];
+function cloneDefaults() {
+  return DEFAULT_VEHICLES.map(v => ({ ...v, photos: v.photos.slice() }));
+}
+try {
+  const saved = JSON.parse(localStorage.getItem("lm_yard_vehicles_v1") || "null");
+  vehicles = Array.isArray(saved) && saved.length ? saved : cloneDefaults();
+} catch { vehicles = cloneDefaults(); }
+
+let activeCat = "ALL";
+let currentDetail = null;
+let pendingPhotos = [];
+
+function esc(s) { const d = document.createElement("div"); d.textContent = String(s || ""); return d.innerHTML; }
+function inr(n) { return "₹" + Number(n || 0).toLocaleString("en-IN"); }
+function save() {
+  try { localStorage.setItem("lm_yard_vehicles_v1", JSON.stringify(vehicles)); }
+  catch { alert("Browser storage full! Delete sold vehicles or add fewer large photos."); }
+}
+
+function parseYtId(url) {
+  if (!url) return "";
+  const m = String(url).match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/|embed\/))([A-Za-z0-9_-]{11})/);
+  return m ? m[1] : "";
+}
+
+function setCat(c, btn) {
+  activeCat = c;
+  document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  render();
+}
+
+function render() {
+  const q = document.getElementById("q-search").value.trim().toLowerCase();
+  const st = document.getElementById("q-status").value;
+  const sort = document.getElementById("q-sort").value;
+
+  const avail = vehicles.filter(v => v.status === "Available");
+  const cars = avail.filter(v => v.cat === "Car" || v.cat === "Commercial").length;
+  const twoW = avail.filter(v => v.cat === "Bike" || v.cat === "Scooter").length;
+  const minP = avail.length ? Math.min(...avail.map(v => v.price)) : 0;
+  document.getElementById("stats-row").innerHTML = [
+    [avail.length, "Available Today"],
+    [cars, "Cars / Commercial"],
+    [twoW, "Bikes / Scooters"],
+    [minP ? inr(minP) : "₹0", "Starting Price"]
+  ].map(([a, b]) => `<div class="stat"><strong>${a}</strong><span>${b}</span></div>`).join("");
+
+  let list = vehicles.filter(v =>
+    (activeCat === "ALL" || v.cat === activeCat) &&
+    (st === "ALL" || v.status === st) &&
+    (!q || `${v.title} ${v.lot} ${v.year} ${v.cat} ${v.fuel}`.toLowerCase().includes(q))
+  );
+  if (sort === "low") list.sort((a,b) => a.price - b.price);
+  else if (sort === "high") list.sort((a,b) => b.price - a.price);
+  else if (sort === "year") list.sort((a,b) => b.year - a.year);
+  else list.sort((a,b) => b.id - a.id);
+
+  document.getElementById("result-cnt").textContent = `Showing ${list.length} of ${vehicles.length} vehicles`;
+  document.getElementById("v-grid").innerHTML = list.length ? list.map(v => {
+    const thumb = (v.photos && v.photos[0]) ? v.photos[0] : svgCard(v.cat, v.title, v.year, "#38bdf8", "YARD STOCK");
+    const saveAmt = (v.mkt && v.mkt > v.price) ? `Save ~${inr(v.mkt - v.price)}` : "Direct Yard Rate";
+    const waText = encodeURIComponent(`Namaste ${YARD_NAME}, mujhe *${v.title}* (${v.lot}, ${v.year}, ${inr(v.price)}) dekhni/book karni hai. Kya ye abhi available hai?`);
+    const ytId = parseYtId(v.yt);
+    return `<article class="vcard">
+      <div class="vimg-wrap" onclick="openDetail(${v.id})">
+        <img src="${thumb}" alt="${esc(v.title)}" />
+        <span class="vstatus st-${esc(v.status)}">${esc(v.status)}</span>
+        <span class="vlot">${esc(v.lot)}</span>
+        <span class="vmedia-tag">${v.photos ? v.photos.length : 1} Photo${ytId ? " + ▶ Video" : ""}</span>
+      </div>
+      <div class="vbody">
+        <h3 class="vtitle" onclick="openDetail(${v.id})">${esc(v.title)}</h3>
+        <div class="vmeta">
+          <span class="chip">${v.year}</span>
+          <span class="chip">${esc(v.km)}</span>
+          <span class="chip">${esc(v.fuel)}</span>
+          <span class="chip">${esc(v.noc)}</span>
+        </div>
+        <div class="price-row">
+          <span class="vprice">${inr(v.price)}</span>
+          <span class="vsave">${saveAmt}</span>
+        </div>
+        <div class="vactions">
+          <button class="btn btn-pri btn-sm" onclick="openDetail(${v.id})">Photos &amp; Details</button>
+          <a class="btn btn-wa btn-sm" target="_blank" rel="noopener" href="https://wa.me/${YARD_PHONE}?text=${waText}">💬 Book / Ask</a>
+        </div>
+      </div>
+    </article>`;
+  }).join("") : `<div style="grid-column:1/-1;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:24px;text-align:center;color:var(--muted)">No matching vehicles found. Try clearing filters or add one in Owner Admin!</div>`;
+
+  renderAdminTable();
+}
+
+function openDetail(id) {
+  const v = vehicles.find(x => x.id === id);
+  if (!v) return;
+  currentDetail = v;
+  document.getElementById("d-title").textContent = v.title;
+  document.getElementById("d-sub").textContent = `${v.lot} • ${v.cat} • Status: ${v.status}`;
+  const imgs = (v.photos && v.photos.length) ? v.photos : [svgCard(v.cat, v.title, v.year, "#38bdf8", "YARD STOCK")];
+  currentDetail._imgs = imgs;
+  setMainPhotoIdx(0);
+  document.getElementById("d-thumbs").innerHTML = imgs.map((src, i) =>
+    `<div class="thumb ${i===0?'active':''}" onclick="setMainPhotoIdx(${i})"><img src="${src}" alt="photo ${i+1}" /></div>`
+  ).join("");
+  document.getElementById("d-specs").innerHTML = [
+    ["Asking Price", inr(v.price)],
+    ["Model Year", v.year],
+    ["Driven", v.km],
+    ["Fuel Type", v.fuel],
+    ["RC / NOC", v.noc],
+    ["Yard Status", v.status]
+  ].map(([k, val]) => `<div class="spec-box"><span>${k}</span><strong>${esc(val)}</strong></div>`).join("");
+  document.getElementById("d-notes").textContent = v.notes || "Physical yard inspection welcome.";
+
+  const ytId = parseYtId(v.yt);
+  document.getElementById("d-video-wrap").innerHTML = ytId
+    ? `<div style="font-size:12px;color:var(--sky);margin-bottom:4px;font-weight:700">▶ Yard Walkaround Video (Hosted ₹0 on YouTube)</div><div class="video-box"><iframe src="https://www.youtube.com/embed/${ytId}" allowfullscreen loading="lazy"></iframe></div>`
+    : `<div style="font-size:12px;color:var(--muted);margin-bottom:10px">Tip for Owner: Paste any YouTube / Shorts link in Admin to show a walkaround video here at ₹0 hosting cost!</div>`;
+
+  const waText = encodeURIComponent(`Namaste ${YARD_NAME}, main *${v.title}* (${v.lot}, Asking ${inr(v.price)}) ke liye yard visit & inspection book karna chahta hoon.`);
+  document.getElementById("d-wa").href = `https://wa.me/${YARD_PHONE}?text=${waText}`;
+  calcEmi();
+  document.getElementById("detail-modal").classList.add("open");
+}
+
+function setMainPhotoIdx(idx) {
+  if (!currentDetail || !currentDetail._imgs || !currentDetail._imgs[idx]) return;
+  document.getElementById("d-main-img").innerHTML = `<img src="${currentDetail._imgs[idx]}" alt="preview" />`;
+  document.querySelectorAll("#d-thumbs .thumb").forEach((el, i) => el.classList.toggle("active", i === idx));
+}
+
+function closeDetail() { document.getElementById("detail-modal").classList.remove("open"); }
+
+function calcEmi() {
+  if (!currentDetail) return;
+  const dpPct = Number(document.getElementById("dp-range").value);
+  const months = Number(document.getElementById("ten-range").value);
+  document.getElementById("dp-lbl").textContent = dpPct + "%";
+  document.getElementById("ten-lbl").textContent = months + " Months";
+  const loan = currentDetail.price * (1 - dpPct / 100);
+  const r = 0.13 / 12;
+  const emi = Math.round((loan * r * Math.pow(1 + r, months)) / (Math.pow(1 + r, months) - 1));
+  document.getElementById("emi-out").textContent = `Est. ${inr(emi)}/mo (Loan ${inr(Math.round(loan))})`;
+}
+
+function openAdmin() { document.getElementById("admin-modal").classList.add("open"); }
+function closeAdmin() { document.getElementById("admin-modal").classList.remove("open"); }
+function unlockAdmin() {
+  if (document.getElementById("adm-pin").value.trim() !== "1234") { alert("Demo PIN is 1234"); return; }
+  document.getElementById("pin-gate").style.display = "none";
+  document.getElementById("adm-body").style.display = "block";
+}
+
+function compressFile(file) {
+  return new Promise(resolve => {
+    const reader = new FileReader();
+    reader.onerror = () => resolve(null);
+    reader.onload = ev => {
+      const img = new Image();
+      img.onerror = () => resolve(null);
+      img.onload = () => {
+        const maxW = 720;
+        const scale = Math.min(1, maxW / img.width);
+        const c = document.createElement("canvas");
+        c.width = Math.round(img.width * scale);
+        c.height = Math.round(img.height * scale);
+        c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+        const dataUrl = c.toDataURL("image/jpeg", 0.72);
+        resolve({ origKB: Math.round(file.size / 1024), compKB: Math.round((dataUrl.length * 0.75) / 1024), dataUrl });
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+async function handlePhotos(e) {
+  const files = Array.from(e.target.files || []).slice(0, 4);
+  if (!files.length) return;
+  document.getElementById("compress-status").textContent = "Compressing photos for fast 4G loading...";
+  const res = (await Promise.all(files.map(compressFile))).filter(Boolean);
+  pendingPhotos = res.map(x => x.dataUrl);
+  const before = res.reduce((a, b) => a + b.origKB, 0);
+  const after = res.reduce((a, b) => a + b.compKB, 0);
+  document.getElementById("compress-status").textContent = res.length
+    ? `✓ ${res.length} photo(s) compressed: ${before} KB → ${after} KB (fits 1,000+ cars on ₹0 storage!)`
+    : "Could not read selected image file.";
+}
+
+function addVehicle(e) {
+  e.preventDefault();
+  const title = document.getElementById("a-title").value.trim();
+  const cat = document.getElementById("a-cat").value;
+  const price = Number(document.getElementById("a-price").value);
+  const mkt = Number(document.getElementById("a-mkt").value) || Math.round(price * 1.18);
+  const year = Number(document.getElementById("a-year").value);
+  const km = document.getElementById("a-km").value.trim() || "25,000 km";
+  const fuel = document.getElementById("a-fuel").value;
+  const noc = document.getElementById("a-noc").value;
+  const lot = document.getElementById("a-lot").value.trim() || ("LOT-" + Math.floor(230 + Math.random()*70));
+  const yt = document.getElementById("a-yt").value.trim();
+  const notes = document.getElementById("a-notes").value.trim() || "Fresh yard intake ready for buyer inspection.";
+  const photos = pendingPhotos.length ? pendingPhotos.slice() : [svgCard(cat, title, year, "#10b981", "JUST ADDED")];
+
+  vehicles.unshift({ id: Date.now(), lot, title, cat, price, mkt, year, km, fuel, noc, status: "Available", yt, notes, photos });
+  save();
+  pendingPhotos = [];
+  e.target.reset();
+  document.getElementById("compress-status").textContent = "";
+  render();
+  closeAdmin();
+  return false;
+}
+
+function cycleStatus(id) {
+  const v = vehicles.find(x => x.id === id);
+  if (!v) return;
+  const order = ["Available", "Booked", "Sold"];
+  v.status = order[(order.indexOf(v.status) + 1) % order.length];
+  save(); render();
+}
+
+function delVehicle(id) {
+  vehicles = vehicles.filter(x => x.id !== id);
+  save(); render();
+}
+
+function resetDemo() {
+  vehicles = cloneDefaults();
+  save(); render();
+}
+
+function renderAdminTable() {
+  const tb = document.getElementById("adm-tbody");
+  if (!tb) return;
+  tb.innerHTML = vehicles.map(v => `<tr>
+    <td><strong>${esc(v.lot)}</strong> — ${esc(v.title)}</td>
+    <td>${inr(v.price)}</td>
+    <td><button class="btn btn-adm btn-sm" onclick="cycleStatus(${v.id})">${esc(v.status)}</button></td>
+    <td><button class="btn btn-out btn-sm" style="color:#fca5a5" onclick="delVehicle(${v.id})">Delete</button></td>
+  </tr>`).join("");
+}
+
+function shareStockWa() {
+  const avail = vehicles.filter(v => v.status === "Available").slice(0, 8);
+  const lines = avail.map((v, i) => `${i+1}. *${v.title}* (${v.year}, ${v.lot}) — ${inr(v.price)}`).join("\n");
+  const msg = `*${YARD_NAME} (${YARD_CITY}) — Today's Available Repo Stock:*\n\n${lines}\n\nFull Photos & Video Catalogue:\n${location.href.split("#")[0]}`;
+  window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+}
+
+render();
+</script>
+</body>
+</html>
